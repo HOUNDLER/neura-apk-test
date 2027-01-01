@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEURA APK</title>
+<style>
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 50px 15px;
+}
+h1 { font-size: 32px; }
+button {
+  background: white;
+  color: black;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<h1>NEURA APK</h1>
+<p>Моё первое Android-приложение!</p>
+<button onclick="alert('Приложение работает!')">
+Нажми меня
+</button>
+</body>
+</html>
