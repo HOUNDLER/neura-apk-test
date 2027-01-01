@@ -1,0 +1,57 @@
+
+name: NEURA APK Builder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'www/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Create Android project
+        run: |
+          cordova create android-build com.neura.app NEURA
+          cd android-build
+          cordova platform add android@13.0.0
+
+      - name: Copy HTML application
+        run: |
+          rm -rf android-build/www/*
+          cp -R www/. android-build/www/
+
+      - name: Build APK
+        run: |
+          cd android-build
+          cordova build android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEURA-APK
+          path: android-build/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
